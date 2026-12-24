@@ -66,7 +66,7 @@ class EventService:
         key = name.casefold()
         if key in event.students:
             raise RegistrationError("Student is already registered.")
-        if len(event.students) >= event.capacity:
+        if len(event.students) > event.capacity:
             raise RegistrationError("Event is full.")
         event.students[key] = name
 
